@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone | Ultimate Gaming Experience</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff0000;
+            --primary-dark: #c70000;
+            --primary-light: #ff3333;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f5f5f5;
+            --gray: #333333;
+            --neon-red: #ff0055;
+            --neon-blue: #00eeff;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--light);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary-dark), transparent);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.1;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+
+        .bg-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            right: 5%;
+            animation-delay: 5s;
+        }
+
+        .bg-element:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            bottom: 10%;
+            left: 30%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(50px, 50px) scale(1.2);
+            }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            color: var(--light);
+            font-weight: bold;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .glitch::before {
+            color: var(--neon-red);
+            z-index: -1;
+            animation: glitch-effect 3s infinite;
+        }
+
+        .glitch::after {
+            color: var(--neon-blue);
+            z-index: -2;
+            animation: glitch-effect 2s infinite reverse;
+        }
+
+        @keyframes glitch-effect {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-3px, 3px);
+            }
+            40% {
+                transform: translate(-3px, -3px);
+            }
+            60% {
+                transform: translate(3px, 3px);
+            }
+            80% {
+                transform: translate(3px, -3px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        /* Neon Button */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--light);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn:hover:before {
+            left: 100%;
+            animation: shine 1.5s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(10, 10, 10, 0.9);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            position: relative;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            }
+        }
+
+        .logo span {
+            color: var(--light);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 20%, var(--dark) 150%);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--dark), transparent);
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary);
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+                opacity: 0.8;
+            }
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        /* Featured Games */
+        .featured-games {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .game-card {
+            background-color: var(--gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            z-index: 1;
+            transform: translateZ(20px);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .game-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .game-card:hover .game-img {
+            transform: scale(1.1);
+        }
+
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .game-card:hover .game-overlay {
+            opacity: 1;
+        }
+
+        .game-overlay-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .game-card:hover .game-overlay-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .game-info {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .game-card:hover .game-info h3 {
+            color: var(--primary);
+        }
+
+        .game-info p {
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .game-rating {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .game-price {
+            font-weight: bold;
+            position: relative;
+            padding: 5px 10px;
+            background: var(--primary);
+            border-radius: 4px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .game-card:hover .game-price {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Upcoming Games Section */
+        .upcoming-games {
+            padding: 100px 0;
+            background-color: rgba(20, 20, 20, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upcoming-games::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            opacity: 0.1;
+            filter: blur(5px);
+            z-index: -1;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0;
+        }
+
+        .countdown-item {
+            margin: 0 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .countdown-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-value::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            animation: countdown-line 1s infinite;
+        }
+
+        @keyframes countdown-line {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .countdown-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .upcoming-game-preview {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: perspective(1000px) rotateX(0deg);
+            transition: all 0.5s;
+        }
+
+        .upcoming-game-preview:hover {
+            transform: perspective(1000px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+        }
+
+        .upcoming-game-img {
+            width: 40%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .upcoming-game-info {
+            padding: 30px;
+            width: 60%;
+        }
+
+        .upcoming-game-info h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .upcoming-game-info p {
+            margin-bottom: 20px;
+        }
+
+        .upcoming-game-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .upcoming-game-meta span {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Gaming News Section */
+        .gaming-news {
+            padding: 100px 0;
+        }
+
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .news-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .news-card:hover .news-img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .news-card:hover .news-title {
+            color: var(--primary);
+        }
+
+        .news-excerpt {
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .news-link {
+            color: var(--primary);
+            font-weight: bold;
+            display: inline-block;
+            position: relative;
+        }
+
+        .news-link::after {
+            content: '→';
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .news-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Gaming Accessories Section */
+        .gaming-accessories {
+            padding: 100px 0;
+            background-color: rgba(20, 20, 20, 0.8);
+            position: relative;
+        }
+
+        .accessories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .accessory-card {
+            background: var(--gray);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .accessory-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-dark), transparent);
+            transition: all 0.5s;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .accessory-card:hover::before {
+            top: 0;
+            opacity: 0.2;
+        }
+
+        .accessory-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .accessory-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            transition: all 0.5s;
+        }
+
+        .accessory-card:hover .accessory-icon {
+            transform: scale(1.2);
+            color: white;
+        }
+
+        .accessory-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .accessory-card:hover .accessory-name {
+            color: var(--primary);
+        }
+
+        .accessory-price {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .accessory-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            transform: translateY(0);
+        }
+
+        .accessory-card:hover .accessory-btn {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Community Section */
+        .community {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .community-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 50px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .stat-value::after {
+            content: '+';
+            font-size: 24px;
+            position: absolute;
+            top: 0;
+            right: -20px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .community-cta {
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .community-cta h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .community-cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--gray);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .newsletter h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #cccccc;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .newsletter-form button:hover::before {
+            left: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            padding: 60px 0 20px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-links a {
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            transition: transform 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover::before {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gray);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Animated Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s;
+            opacity: 0.7;
+            display: none;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+            opacity: 0.5;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .upcoming-game-preview {
+                flex-direction: column;
+            }
+
+            .upcoming-game-img {
+                width: 100%;
+            }
+
+            .upcoming-game-info {
+                width: 100%;
+            }
+
+            .community-stats {
+                flex-wrap: wrap;
+            }
+
+            .stat-item {
+                width: 50%;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 30px;
+                transition: left 0.3s ease;
+                backdrop-filter: blur(10px);
+                z-index: 100;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .countdown-container {
+                flex-wrap: wrap;
+            }
+
+            .countdown-item {
+                margin-bottom: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stat-item {
+                width: 100%;
+            }
+
+            .countdown-value {
+                width: 70px;
+                height: 70px;
+                font-size: 32px;
+            }
+        }
+
+        /* Animations */
+        @keyframes float-element {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .float-animation {
+            animation: float-element 5s infinite ease-in-out;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rotate-animation {
+            animation: rotate 10s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" data-text="GameZone">Game<span>Zone</span></a>
+                <div class="menu-toggle">☰</div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Games</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Ultimate Gaming Experience">Welcome to the Ultimate <span>Gaming</span> Experience</h1>
+            <p>Discover the latest games, reviews, and gaming news all in one place. Join our community of passionate gamers today!</p>
+            <a href="#" class="btn">Explore Games</a>
+        </div>
+    </section>
+
+    <!-- Featured Games -->
+    <section class="featured-games">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Games</span></h2>
+            <div class="games-grid">
+                <!-- Game 1 -->
+                <div class="game-card">
+                    <div class="game-img-container">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Game 1" class="game-img">
+                        <div class="game-overlay">
+                            <button class="game-overlay-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Cyber Assault</h3>
+                        <p>An action-packed FPS set in a dystopian future where corporations rule the world.</p>
+                        <div class="game-meta">
+                            <span class="game-rating">★★★★☆ 4.5</span>
+                            <span class="game-price">$59.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card">
+                    <div class="game-img-container">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Game 2" class="game-img">
+                        <div class="game-overlay">
+                            <button class="game-overlay-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Fantasy Realms</h3>
+                        <p>Embark on an epic journey through magical lands filled with mythical creatures.</p>
+                        <div class="game-meta">
+                            <span class="game-rating">★★★★★ 4.9</span>
+                            <span class="game-price">$49.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card">
+                    <div class="game-img-container">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Game 3" class="game-img">
+                        <div class="game-overlay">
+                            <button class="game-overlay-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Speed Racers</h3>
+                        <p>Race through futuristic cities and exotic landscapes in the most advanced vehicles.</p>
+                        <div class="game-meta">
+                            <span class="game-rating">★★★★☆ 4.2</span>
+                            <span class="game-price">$39.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Games Section -->
+    <section class="upcoming-games">
+        <div class="container">
+            <h2 class="section-title">Upcoming <span>Release</span></h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <div class="upcoming-game-preview">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Upcoming Game" class="upcoming-game-img">
+                <div class="upcoming-game-info">
+                    <h3>Neon Dynasty</h3>
+                    <p>Enter a cyberpunk world where AI has evolved beyond human control. Fight for survival in this open-world RPG with revolutionary gameplay mechanics and stunning visuals.</p>
+                    <a href="#" class="btn">Pre-order Now</a>
+                    <div class="upcoming-game-meta">
+                        <span>Release: Dec 15, 2025</span>
+                        <span>Platform: PC, PS5, Xbox</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming News Section -->
+    <section class="gaming-news">
+        <div class="container">
+            <h2 class="section-title">Latest <span>News</span></h2>
+            <div class="news-container">
+                <!-- News 1 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="News 1" class="news-img">
+                    <div class="news-content">
+                        <span class="news-date">March 8, 2025</span>
+                        <h3 class="news-title">Next-Gen Console Announced</h3>
+                        <p class="news-excerpt">Sony reveals details about their upcoming PlayStation 6 with revolutionary features.</p>
+                        <a href="#" class="news-link">Read More</a>
+                    </div>
+                </div>
+                
+                <!-- News 2 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="News 2" class="news-img">
+                    <div class="news-content">
+                        <span class="news-date">March 5, 2025</span>
+                        <h3 class="news-title">E-Sports Championship Results</h3>
+                        <p class="news-excerpt">Team Nexus wins the World Championship with a stunning comeback in the finals.</p>
+                        <a href="#" class="news-link">Read More</a>
+                    </div>
+                </div>
+                
+                <!-- News 3 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="News 3" class="news-img">
+                    <div class="news-content">
+                        <span class="news-date">March 1, 2025</span>
+                        <h3 class="news-title">Game Developer Conference</h3>
+                        <p class="news-excerpt">Major announcements from the annual GDC that will shape the future of gaming.</p>
+                        <a href="#" class="news-link">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming Accessories Section -->
+    <section class="gaming-accessories">
+        <div class="container">
+            <h2 class="section-title">Gaming <span>Gear</span></h2>
+            <div class="accessories-container">
+                <!-- Accessory 1 -->
+                <div class="accessory-card">
+                    <div class="accessory-icon">🎮</div>
+                    <h3 class="accessory-name">Pro Controller</h3>
+                    <p class="accessory-price">$89.99</p>
+                    <a href="#" class="accessory-btn">Add to Cart</a>
+                </div>
+                
+                <!-- Accessory 2 -->
+                <div class="accessory-card">
+                    <div class="accessory-icon">🎧</div>
+                    <h3 class="accessory-name">Gaming Headset</h3>
+                    <p class="accessory-price">$129.99</p>
+                    <a href="#" class="accessory-btn">Add to Cart</a>
+                </div>
+                
+                <!-- Accessory 3 -->
+                <div class="accessory-card">
+                    <div class="accessory-icon">⌨️</div>
+                    <h3 class="accessory-name">Mechanical Keyboard</h3>
+                    <p class="accessory-price">$149.99</p>
+                    <a href="#" class="accessory-btn">Add to Cart</a>
+                </div>
+                
+                <!-- Accessory 4 -->
+                <div class="accessory-card">
+                    <div class="accessory-icon">🖱️</div>
+                    <h3 class="accessory-name">Gaming Mouse</h3>
+                    <p class="accessory-price">$79.99</p>
+                    <a href="#" class="accessory-btn">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community">
+        <div class="container">
+            <h2 class="section-title">Our <span>Community</span></h2>
+            <div class="community-stats">
+                <div class="stat-item">
+                    <div class="stat-value">500K</div>
+                    <div class="stat-label">Active Players</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">200</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">10M</div>
+                    <div class="stat-label">Forum Posts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">50K</div>
+                    <div class="stat-label">Daily Matches</div>
+                </div>
+            </div>
+            
+            <div class="community-cta">
+                <h3>Join Our Gaming Community</h3>
+                <p>Connect with fellow gamers, participate in tournaments, and stay updated with the latest gaming trends.</p>
+                <a href="#" class="btn">Join Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with the latest game releases, reviews, and exclusive offers.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>GameZone is your ultimate destination for all things gaming. We provide the latest news, reviews, and a community platform for gamers worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#">FB</a>
+                        <a href="#">TW</a>
+                        <a href="#">IG</a>
+                        <a href="#">YT</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#">Games</a>
+                        <a href="#">News</a>
+                        <a href="#">Shop</a>
+                        <a href="#">Community</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <div class="footer-links">
+                        <a href="#">FAQs</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Refund Policy</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p>Email: info@gamezone.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 Gaming Street, Digital City, GZ 12345</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar') && !e.target.closest('.menu-toggle')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        if (window.innerWidth > 768) {
+            cursor.style.display = 'block';
+            cursorFollower.style.display = 'block';
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    cursorFollower.style.left = e.clientX + 'px';
+                    cursorFollower.style.top = e.clientY + 'px';
+                }, 100);
+            });
+
+            // Cursor hover effect on links and buttons
+            const links = document.querySelectorAll('a, button, .game-card, .news-card, .accessory-card');
+            
+            links.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    cursorFollower.style.width = '30px';
+                    cursorFollower.style.height = '30px';
+                    cursorFollower.style.borderColor = 'var(--primary)';
+                });
+                
+                link.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                    cursorFollower.style.width = '40px';
+                    cursorFollower.style.height = '40px';
+                    cursorFollower.style.borderColor = 'var(--primary)';
+                });
+            });
+        }
+
+        // Countdown Timer
+        const countdownDate = new Date('December 15, 2025 00:00:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Game cards hover effect enhancement
+        const gameCards = document.querySelectorAll('.game-card');
+        
+        gameCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = '#ff0000';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'transparent';
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input').value;
+            
+            if (email) {
+                alert('Thank you for subscribing to our newsletter!');
+                newsletterForm.reset();
+            }
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            
+            // Parallax for hero section
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.style.transform = `translateY(${scrollPosition * 0.2}px)`;
+            
+            // Animate elements when they come into view
+            const animateOnScroll = document.querySelectorAll('.section-title, .game-card, .news-card, .accessory-card, .community-cta');
+            
+            animateOnScroll.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Add initial opacity and transform for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animateOnScroll = document.querySelectorAll('.section-title, .game-card, .news-card, .accessory-card, .community-cta');
+            
+            animateOnScroll.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'all 0.8s ease-out';
+            });
+            
+            // Trigger scroll event to check initial elements in view
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
